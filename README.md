@@ -21,7 +21,7 @@ Version 2.0 replaces the original Persona 5–inspired design with a military-gr
 The whole site is now one page, with a sticky navigation bar that highlights the section you're viewing:
 
 1. **About** — Introduction, degree, and engineering highlights.
-2. **Experience** — Career timeline: VecSpace AI, SARE (NASA MINDS), electronics repair, and my UTRGV degree.
+2. **Experience** — Career timeline: VecSpace AI, SARE (UTRGV student organization & non-profit, NASA MINDS), Cyberbotics Incorporated, electronics repair, and my UTRGV degree.
 3. **Projects** — Six featured projects across robotics, edge AI, networking, and hardware.
 4. **Skills** — Languages, robotics & edge AI, and hardware lab skills.
 5. **Contact** — LinkedIn and GitHub links plus a contact form (message delivery isn't live yet).
