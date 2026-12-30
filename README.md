@@ -1,63 +1,55 @@
 # My Developer Portfolio
 
-A single-page personal portfolio website with a **Mecha HUD** look — a tactical, sci-fi cockpit-style interface. It's my digital hub for my experience, projects, and technical skills.
-
-
----
-
-## 🎨 Design Philosophy
-
-Version 2.0 replaces the original Persona 5–inspired design with a military-grade HUD aesthetic inspired by sci-fi anime engineering interfaces (*Knights of Sidonia*, Gundam cockpit telemetry). It features:
-
-*   **Dark Cockpit Palette:** Graphite and void-black panels with hazard orange, laser cyan, and caution amber accents.
-*   **Technical Typography:** Space Grotesk headlines, JetBrains Mono body text, and Space Mono micro-labels.
-*   **Mechanical Shapes:** Chamfered (cut-corner) panels, 3D bevel buttons that press down, and a visible background grid.
-*   **HUD Motion:** Flickering status lights, scrambling "decipher" headings, and a scanline sweep as each section scrolls into view. All animations turn off for visitors who prefer reduced motion.
+A multi-page personal portfolio website built in the **Sumi.Grid Manga** aesthetic — high-contrast monochrome ink panels, slanted comic gutters, halftone screening, and whole-panel pop-out hover interactions. It showcases my engineering experience, projects, technical skills, and direct contact links.
 
 ---
 
-## 🏗️ Website Structure
+## Design Philosophy
 
-The whole site is now one page, with a sticky navigation bar that highlights the section you're viewing:
+The **Sumi.Grid Manga** redesign replaces the earlier Mecha HUD layout with a crisp, print-inspired monochrome manga system:
 
-1. **About** — Introduction, degree, and engineering highlights.
-2. **Experience** — Career timeline: VecSpace AI, SARE (UTRGV student organization & non-profit, NASA MINDS), Cyberbotics Incorporated, electronics repair, and my UTRGV degree.
-3. **Projects** — Six featured projects across robotics, edge AI, networking, and hardware.
-4. **Skills** — Languages, robotics & edge AI, and hardware lab skills.
-5. **Contact** — LinkedIn and GitHub links plus a contact form (message delivery isn't live yet).
-
-The separate `projects.html` and `contact.html` pages from version 1 have been folded into the main page.
+* **Dual Manga Ink Polarity:** Dark Ink default (`#131313` ground / `#FFFFFF` ink) and Light Paper mode (`#F6F5F0` ground / `#0D0D0D` ink), toggled from any page and persisted in `localStorage` (`sumi-manga-theme`).
+* **Editorial Typography:** Bitter display headlines, Poppins body copy, and Spline Sans Mono metadata/labels.
+* **Custom Manga Panel Layouts:** Angled triple-slash landing spread with soft brush-stroke SVG speech bubbles, slanted 6-panel project gallery, Akira-style rectangular dossier & skills panels, and a 5-panel slanted contact spread.
+* **Interactive Polish:** Whole-panel pop-out hover with comic drop shadows, project category filtering, keyboard focus support, and full `prefers-reduced-motion` support.
 
 ---
 
-## 📱 Responsive Layout
+## Website Structure
 
-The layout adapts to the screen size:
+Four static HTML pages share a unified sticky header, footer, theme toggle, and stylesheet:
 
-*   **Desktop:** 12-column layout with side-by-side panels.
-*   **Tablet:** 2-column card grids.
-*   **Mobile:** Single-column stack with a swipeable navigation row and tighter spacing.
+1. **`index.html` (Home)** — Triple vertical angled-stack spread with soft brush-stroke speech bubbles linking to Project Gallery, About Me, and Contact. Legacy V2.0 hashes (`#projects`, `#about`, `#experience`, `#skills`, `#contact`) automatically redirect to their matching page.
+2. **`projects.html` (Project Gallery)** — Six slanted manga panels featuring custom monochrome illustrations and category filter tabs (`ALL`, `ROBOTICS`, `EDGE AI`, `SECURITY`, `ALGORITHMS`, `CLI TOOL`, `HARDWARE`).
+3. **`about.html` (About Me & Skills)** — Six-panel dossier covering VecSpace AI, SARE (graphic design & software co-lead), UTRGV B.S. Computer Science, Cyberbotics Incorporated, and 300+ electronics repairs, followed by a 3-column manga Skills tier (`21` verified skills).
+4. **`contact.html` (Contact & Connect)** — Five-panel slanted spread with a full-width Transmission Panel (message delivery isn't wired up yet), availability status, location/SLA, LinkedIn profile, and GitHub `@CR3op`.
 
 ---
 
-## 📁 Files
+## Files
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | The page markup |
-| `tailwind-theme.js` | Design tokens: colors, fonts, spacing, and type sizes |
-| `hud.css` | Custom styles: animations, chamfered shapes, bevel buttons |
-| `hud.js` | Section reveals, heading scramble effect, nav highlighting, contact form |
-| `CNAME` | Custom domain for GitHub Pages |
+| `index.html` | Home angled-stack spread |
+| `projects.html` | Project Gallery with 6 slanted panels & category filters |
+| `about.html` | About Me dossier & 3-column Skills section |
+| `contact.html` | 5-panel Contact & Connect page |
+| `tailwind-theme.js` | Shared Tailwind CDN theme configuration |
+| `sumi.css` | Shared tokens, chrome styles, and page-scoped panel layouts |
+| `sumi.js` | Theme toggle/persistence, legacy hash redirects, filters, hover effects, contact form status |
+| `images/` | 20 monochrome manga illustrations (`prj-01..06.jpg`, `about-01..06.jpg`, `skill-01..03.jpg`, `contact-01..05.jpg`) |
+| `CNAME` | Custom domain for GitHub Pages (`www.carlos-roldan.com`) |
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack & Local Preview
 
-* **Frontend:** HTML5 (Semantic Structure)
-* **Styling:** Tailwind CSS (via CDN) + custom CSS
-* **Interactivity:** Vanilla JavaScript (Intersection Observer for scroll effects)
+* **Frontend:** Semantic HTML5
+* **Styling:** Tailwind CSS (via CDN) + custom CSS (`sumi.css`)
+* **Interactivity:** Vanilla JavaScript (`sumi.js`, zero build step)
 * **Hosting:** GitHub Pages
+
+To preview locally, serve the repository root with any static HTTP server (for example `npx serve .`) and open `http://localhost:3000`.
 
 ---
 

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta name="description" content="Project Gallery for Carlos Roldan — ARGoS drone swarm simulation, Raspberry Pi YOLOX Edge AI vision, Pi-hole DNS defense, Java chess engine, Go CLI, and hardware bench.">
+    <meta name="theme-color" content="#131313">
+    <title>Project Gallery | Carlos Roldan — Sumi.Grid</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23131313'/%3E%3Crect x='3' y='3' width='58' height='58' rx='9' fill='none' stroke='%23FFFFFF' stroke-width='4'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-weight='800' font-size='28' fill='%23FFFFFF' text-anchor='middle'%3ECR%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@700;800&family=Poppins:wght@400;600&family=Spline+Sans+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@500&display=block" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="tailwind-theme.js"></script>
+    <link rel="stylesheet" href="sumi.css">
+</head>
+<body class="page-projects min-h-screen flex flex-col font-body">
+<script>(function(){try{var q=new URLSearchParams(location.search).get('mode'),t=q||(localStorage.getItem('sumi-manga-theme')||'dark');if(t==='light')document.body.classList.add('manga-light');}catch(e){}})();</script>
+
+<header class="sticky top-0 z-40 border-b-2">
+    <div class="hdr-bar max-w-7xl mx-auto px-4 md:px-8 h-16 flex items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-2 shrink-0 whitespace-nowrap">
+            <span class="inline-flex items-center justify-center min-w-[38px] h-9 px-1.5 rounded-md font-display font-extrabold text-[15px] border-2 iiv">CR</span>
+            <span class="font-display font-extrabold text-[20px] tracking-tight itx">Carlos Roldan</span>
+            <span class="hidden lg:inline-block font-mono text-[11px] rounded-full px-3 py-0.5 border ich">PORTFOLIO // V3.0</span>
+        </a>
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1">
+            <a href="index.html" class="md:px-2.5 lg:px-4 py-2 rounded-lg font-semibold text-[14px] border-2 border-transparent hover:border-[#919191] whitespace-nowrap itx">Home</a>
+            <a href="projects.html" aria-current="page" class="md:px-2.5 lg:px-4 py-2 rounded-lg font-semibold text-[14px] border-2 whitespace-nowrap iiv">Project Gallery</a>
+            <a href="about.html" class="md:px-2.5 lg:px-4 py-2 rounded-lg font-semibold text-[14px] border-2 border-transparent hover:border-[#919191] whitespace-nowrap itx">About Me</a>
+            <a href="contact.html" class="md:px-2.5 lg:px-4 py-2 rounded-lg font-semibold text-[14px] border-2 border-transparent hover:border-[#919191] whitespace-nowrap itx">Contact</a>
+        </nav>
+        <a href="contact.html" class="inline-flex items-center px-4 py-2 rounded-lg border-2 font-semibold text-[14px] shrink-0 whitespace-nowrap iiv ibn">Hire Me</a>
+    </div>
+    <nav aria-label="Mobile Navigation" class="mob-nav flex md:hidden border-t-2 border-[#474747] px-4 py-2 gap-1 overflow-x-auto">
+        <a href="index.html" class="px-3 py-1 rounded-lg font-semibold text-[13px] shrink-0 itx">Home</a>
+        <a href="projects.html" aria-current="page" class="px-3 py-1 rounded-lg font-semibold text-[13px] shrink-0 iiv">Project Gallery</a>
+        <a href="about.html" class="px-3 py-1 rounded-lg font-semibold text-[13px] shrink-0 itx">About Me</a>
+        <a href="contact.html" class="px-3 py-1 rounded-lg font-semibold text-[13px] shrink-0 itx">Contact</a>
+    </nav>
+</header>
+
+<main class="flex-1 max-w-7xl w-full mx-auto px-4 md:px-8 py-4 flex flex-col gap-3">
+    <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-2 border-b-2 pb-3 ibd">
+        <div class="flex flex-col gap-0.5">
+            <span class="font-mono text-[11px] uppercase tracking-wider imu">CHAPTER 02 // SYSTEM SPEC ARCHIVE • 未来・技術</span>
+            <h1 class="hero-title font-display font-extrabold itx">Project Gallery</h1>
+            <p class="text-[13.5px] max-w-2xl imu">Robotics simulations, Edge AI vision daemons, network defense, algorithmic engines, and hardware bench tooling.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+            <span class="font-mono text-[11px] font-bold px-3 py-1.5 rounded-full border ich">6 CODEBASES ACTIVE</span>
+            <a href="https://github.com/CR3op" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border-2 font-mono text-[11px] font-bold iiv ibn"><span>GitHub @CR3op</span><span class="material-symbols-outlined text-[15px]">arrow_outward</span></a>
+            <button id="mode-toggle" type="button" aria-pressed="false" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border-2 font-mono text-[11px] font-bold ich ibn cursor-pointer">
+                <span id="mode-icon" class="material-symbols-outlined text-[15px]">contrast</span>
+                <span id="mode-label">MANGA INK: DARK</span>
+            </button>
+        </div>
+    </section>
+
+    <div role="tablist" aria-label="Filter projects by category" class="flex flex-wrap items-center gap-2">
+        <button type="button" data-cat="all" role="tab" aria-selected="true" class="filter-btn is-active px-3.5 py-1 rounded-md border-2 font-mono text-[11px] font-bold cursor-pointer">ALL (6)</button>
+        <button type="button" data-cat="robotics" role="tab" aria-selected="false" class="filter-btn px-3.5 py-1 rounded-md border-2 font-mono text-[11px] font-bold cursor-pointer">ROBOTICS</button>
+        <button type="button" data-cat="edge-ai" role="tab" aria-selected="false" class="filter-btn px-3.5 py-1 rounded-md border-2 font-mono text-[11px] font-bold cursor-pointer">EDGE AI</button>
+        <button type="button" data-cat="security" role="tab" aria-selected="false" class="filter-btn px-3.5 py-1 rounded-md border-2 font-mono text-[11px] font-bold cursor-pointer">SECURITY</button>
+        <button type="button" data-cat="algorithms" role="tab" aria-selected="false" class="filter-btn px-3.5 py-1 rounded-md border-2 font-mono text-[11px] font-bold cursor-pointer">ALGORITHMS</button>
+        <button type="button" data-cat="cli" role="tab" aria-selected="false" class="filter-btn px-3.5 py-1 rounded-md border-2 font-mono text-[11px] font-bold cursor-pointer">CLI TOOL</button>
+        <button type="button" data-cat="hardware" role="tab" aria-selected="false" class="filter-btn px-3.5 py-1 rounded-md border-2 font-mono text-[11px] font-bold cursor-pointer">HARDWARE</button>
+    </div>
+
+    <div class="mpage"><div class="mstack">
+
+        <section aria-label="Featured Projects Spread" class="su">
+            <div class="pw pw-1" data-cat="robotics">
+                <article tabindex="0" data-cat="robotics" data-panel="p1" class="mp p1">
+                    <div class="ma"><img class="mi" src="images/prj-01.jpg" alt="Manga ink illustration of autonomous ARGoS swarm drones banking along a vector field"><div class="tn"></div><div class="sc sbl"></div><span class="st p1-loc">MARS LAB / UTRGV</span></div>
+                    <div class="pc">
+                        <span class="pcd">PRJ-01 // SWARM <span class="psb">• ROBOTICS</span></span>
+                        <h2 class="pt">ARGoS Path Planning &amp; Flocking</h2>
+                        <p class="pd">Multi-agent autonomous swarm simulation built in C++. Reynolds-style flocking behavior (cohesion, alignment, separation) paired with real-time vector field obstacle avoidance for cooperative drone formations.</p>
+                        <div class="pch"><span>C++</span><span>ARGoS Sim</span><span>Swarm Algo</span></div>
+                    </div>
+                </article>
+                <svg class="pb" viewBox="0 0 1000 680" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,0 1000,0 1000,270.3 0,351.9"/></svg>
+            </div>
+
+            <div class="pw pw-2" data-cat="edge-ai">
+                <article tabindex="0" data-cat="edge-ai" data-panel="p2" class="mp alt p2">
+                    <div class="ma"><img class="mi" src="images/prj-02.jpg" alt="Manga ink illustration of a vehicle passing a gate with license plate detection reticle"><div class="tn"></div><div class="sc sb"></div></div>
+                    <div class="pc">
+                        <span class="pcd">PRJ-02 // VISION <span class="psb">• EDGE AI</span></span>
+                        <h2 class="pt">Computer Vision with the Raspberry Pi</h2>
+                        <p class="pd">Tested and benchmarked computer vision models using YOLOX on the Raspberry Pi, optimized to reliably detect vehicles and read their license plates in real time.</p>
+                        <div class="pch"><span>YOLOX</span><span>Python</span><span>AWS IoT</span><span>OpenCV</span></div>
+                    </div>
+                </article>
+                <svg class="pb" viewBox="0 0 1000 680" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,368.9 583,321.3 583,680 0,680"/></svg>
+            </div>
+
+            <div class="pw pw-3" data-cat="security">
+                <article tabindex="0" data-cat="security" data-panel="p3" class="mp p3">
+                    <div class="ma"><img class="mi" src="images/prj-03.jpg" alt="Manga ink illustration of a hexagonal DNS barrier shattering incoming tracker spikes"><div class="tn"></div><div class="sc sb"></div></div>
+                    <div class="pc">
+                        <span class="pcd">PRJ-03 // DEFENSE <span class="psb">• SECURITY</span></span>
+                        <h2 class="pt">Pi-hole Project</h2>
+                        <p class="pd">Network-wide DNS filter on a Raspberry Pi blocking ads and trackers for every device, blacklisting malicious and unsafe sites for private browsing.</p>
+                        <div class="pch"><span>Raspberry Pi</span><span>Linux/SysAdmin</span><span>Network Security</span></div>
+                    </div>
+                </article>
+                <svg class="pb" viewBox="0 0 1000 680" preserveAspectRatio="none" aria-hidden="true"><polygon points="597,320.2 1000,287.3 1000,680 597,680"/></svg>
+            </div>
+        </section>
+
+        <article tabindex="0" data-cat="algorithms" data-panel="p4" class="mp alt mbox p4">
+            <div class="ma"><img class="mi" src="images/prj-04.jpg" alt="Manga ink illustration of chess King, Knight, and Rook pieces clashing across a perspective board"><div class="tn"></div><div class="sc sl"></div></div>
+            <div class="pc">
+                <span class="pcd">PRJ-04 // LOGIC <span class="psb">• ALGORITHMS</span></span>
+                <h2 class="pt">Chess Game</h2>
+                <p class="pd">Java-based chess engine with custom bitboard state representation, alpha-beta pruning minimax evaluation, transposition tables, and strict FIDE move validation.</p>
+                <div class="pch"><span>Java</span><span>Minimax</span><span>Data Structs</span></div>
+            </div>
+        </article>
+
+        <section aria-label="Tooling and Hardware Projects" class="scw">
+            <div class="pw pw-5" data-cat="cli">
+                <article tabindex="0" data-cat="cli" data-panel="p5" class="mp p5">
+                    <div class="ma"><img class="mi" src="images/prj-05.jpg" alt="Manga ink illustration of telemetry spires and branching Git DAG conduits"><div class="tn"></div><div class="sc sl2"></div></div>
+                    <div class="pc">
+                        <span class="pcd">PRJ-05 // CLI TOOL</span>
+                        <h2 class="pt">Git Activity Telemetry CLI</h2>
+                        <p class="pd">High-speed terminal dashboard in Go for parsing Git commits, branch merges, and release telemetry across remote endpoints with zero bloated dependencies.</p>
+                        <div class="pch"><span>Golang</span><span>REST API</span><span>CLI</span><span>TUI</span></div>
+                    </div>
+                </article>
+                <svg class="pb" viewBox="0 0 1000 250" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,0 438,0 408,250 0,250"/></svg>
+            </div>
+
+            <div class="pw pw-6" data-cat="hardware">
+                <article tabindex="0" data-cat="hardware" data-panel="p6" class="mp alt p6">
+                    <div class="ma"><img class="mi" src="images/prj-06.jpg" alt="Manga ink illustration of a cooling fan, motherboard traces, test probes, and oscilloscope spike"><div class="tn"></div><div class="sc sl3"></div></div>
+                    <div class="pc">
+                        <span class="pcd">PRJ-06 // HARDWARE <span class="psb">• BENCH</span></span>
+                        <h2 class="pt">Hardware Diagnostics &amp; Custom Rig Bench</h2>
+                        <p class="pd">Custom testing bench and assembly station for multi-point PC builds, component fault isolation, power rail verification, and full-spectrum OS recovery diagnostics.</p>
+                        <div class="pch"><span>PC Build</span><span>Diagnostics</span><span>Bench HW</span></div>
+                    </div>
+                </article>
+                <svg class="pb" viewBox="0 0 1000 250" preserveAspectRatio="none" aria-hidden="true"><polygon points="452,0 1000,0 1000,250 422,250"/></svg>
+            </div>
+        </section>
+
+    </div></div>
+</main>
+
+<footer class="border-t-2 mt-2">
+    <div class="max-w-7xl mx-auto px-4 md:px-8 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2">
+        <p class="font-mono text-[11px] imu text-center sm:text-left">© <span id="footer-year">2026</span> CARLOS ROLDAN — SUMI.GRID MANGA PORTFOLIO</p>
+        <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-[11px] font-bold">
+            <a href="index.html" class="hover:underline itx">HOME</a>
+            <a href="projects.html" class="hover:underline itx">PROJECTS</a>
+            <a href="about.html" class="hover:underline itx">ABOUT</a>
+            <a href="contact.html" class="hover:underline itx">CONTACT</a>
+            <a href="https://www.linkedin.com/in/carlos-roldan-02132225a/" target="_blank" rel="noopener noreferrer" class="hover:underline itx">LINKEDIN</a>
+            <a href="https://github.com/CR3op" target="_blank" rel="noopener noreferrer" class="hover:underline itx">GITHUB</a>
+        </div>
+    </div>
+</footer>
+
+<script src="sumi.js"></script>
+</body>
+</html>
