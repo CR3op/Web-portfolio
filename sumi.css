@@ -82,6 +82,25 @@ header, footer {
     color: var(--tx) !important;
 }
 
+.reveal-pending[data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+    transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1), transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-pending.is-visible[data-reveal] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal-pending[data-reveal] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
 .mob-nav {
     justify-content: center;
     scrollbar-width: none;
@@ -99,16 +118,10 @@ header, footer {
         padding-right: 12px;
     }
     header .hdr-brand {
-        gap: 6px;
+        gap: 8px;
     }
     header .hdr-brand > span:first-child {
-        min-width: 32px;
-        height: 30px;
-        font-size: 13px;
-        padding: 0 5px;
-    }
-    header .hdr-brand > span:nth-child(2) {
-        font-size: clamp(16px, 4.6vw, 19px);
+        font-size: clamp(17px, 4.8vw, 20px);
     }
     header .hdr-ver {
         font-size: clamp(9.5px, 2.6vw, 10.5px);
@@ -127,7 +140,7 @@ header, footer {
 }
 
 @media (min-width: 768px) and (max-width: 959px) {
-    header .hdr-brand > span:nth-child(2) {
+    header .hdr-brand > span:first-child {
         font-size: 18px;
     }
     header .hdr-ver {
@@ -1563,21 +1576,29 @@ body.page-projects .p1 .pt {
         background: var(--ik);
         border: 2px solid var(--ik);
     }
-    body.page-projects .su,
-    body.page-projects .scw {
+    body.page-projects .mstack {
         --ms: 18px;
         --mg: 5px;
         gap: 0;
-        background: var(--ik);
+    }
+    body.page-projects .su,
+    body.page-projects .scw {
+        gap: 0;
+        background: transparent;
+    }
+    body.page-projects .scw {
+        margin-top: calc(var(--mg) - var(--ms));
     }
     body.page-projects .pw {
         background: var(--p1);
     }
-    body.page-projects .pw.dim {
+    body.page-projects .pw.dim,
+    body.page-projects .p4.dim {
         opacity: 1;
         filter: none;
     }
-    body.page-projects .pw.dim .mp {
+    body.page-projects .pw.dim .mp,
+    body.page-projects .p4.dim > * {
         opacity: 0.16;
         filter: grayscale(1) contrast(0.8);
     }
@@ -1590,10 +1611,14 @@ body.page-projects .p1 .pt {
     }
     body.page-projects .pw-3 {
         margin-top: calc(var(--mg) - var(--ms));
-        clip-path: polygon(0 0, 100% var(--ms), 100% 100%, 0 100%);
+        clip-path: polygon(0 0, 100% var(--ms), 100% calc(100% - var(--ms)), 0 100%);
+    }
+    body.page-projects .p4 {
+        margin-top: calc(var(--mg) - var(--ms));
+        clip-path: polygon(0 var(--ms), 100% 0, 100% 100%, 0 calc(100% - var(--ms)));
     }
     body.page-projects .pw-5 {
-        clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--ms)), 0 100%);
+        clip-path: polygon(0 0, 100% var(--ms), 100% calc(100% - var(--ms)), 0 100%);
     }
     body.page-projects .pw-6 {
         margin-top: calc(var(--mg) - var(--ms));
@@ -1612,16 +1637,11 @@ body.page-projects .p1 .pt {
         padding-top: 42px;
         padding-bottom: calc(var(--ms) + 16px);
     }
-    body.page-projects .p2 .pc {
-        padding-top: calc(var(--ms) + 22px);
-        padding-bottom: calc(var(--ms) + 16px);
-    }
-    body.page-projects .p3 .pc {
-        padding-top: calc(var(--ms) + 22px);
-        padding-bottom: 18px;
-    }
+    body.page-projects .p2 .pc,
+    body.page-projects .p3 .pc,
+    body.page-projects .p4 .pc,
     body.page-projects .p5 .pc {
-        padding-top: 22px;
+        padding-top: calc(var(--ms) + 22px);
         padding-bottom: calc(var(--ms) + 16px);
     }
     body.page-projects .p6 .pc {

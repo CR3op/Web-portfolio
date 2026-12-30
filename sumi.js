@@ -367,6 +367,77 @@ function initContactPage() {
     }
 }
 
+/* ==========================================================================
+   Scroll-Triggered Manga Panel Fade-In Reveal
+   ========================================================================== */
+function initScrollReveal() {
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) return;
+
+    const selector = document.body.classList.contains('page-home')
+        ? '.pl'
+        : document.body.classList.contains('page-projects')
+            ? '.pw, .p4'
+            : document.body.classList.contains('page-about')
+                ? '.mp'
+                : document.body.classList.contains('page-contact')
+                    ? '.c1, .pw'
+                    : '';
+    if (!selector) return;
+
+    const targets = Array.from(document.querySelectorAll(selector));
+    if (!targets.length) return;
+
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    const pending = [];
+
+    targets.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top >= vh * 0.94) {
+            el.setAttribute('data-reveal', '');
+            el.classList.add('reveal-pending');
+            pending.push(el);
+        }
+    });
+
+    if (!pending.length) return;
+
+    let revealOrder = 0;
+    const revealEl = el => {
+        if (!el.classList.contains('reveal-pending') || el.classList.contains('is-visible')) return;
+        const delay = Math.min((revealOrder++) * 55, 165);
+        setTimeout(() => {
+            el.classList.add('is-visible');
+            setTimeout(() => {
+                el.classList.remove('reveal-pending', 'is-visible');
+                el.removeAttribute('data-reveal');
+            }, 600);
+        }, delay);
+    };
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                revealEl(entry.target);
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.06, rootMargin: '0px 0px -16px 0px' });
+
+    pending.forEach(el => observer.observe(el));
+
+    // Reveal any panels already scrolled past during fast programmatic/user jumps
+    const sweepPassed = () => {
+        const limit = (window.innerHeight || document.documentElement.clientHeight) * 0.98;
+        pending.forEach(el => {
+            if (el.classList.contains('reveal-pending') && el.getBoundingClientRect().top < limit) {
+                revealEl(el);
+                observer.unobserve(el);
+            }
+        });
+    };
+    window.addEventListener('scroll', sweepPassed, { passive: true });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     initLegacyHashRedirect();
     initThemeToggle();
@@ -375,4 +446,5 @@ document.addEventListener('DOMContentLoaded', () => {
     initProjectsPage();
     initAboutPage();
     initContactPage();
+    initScrollReveal();
 });
